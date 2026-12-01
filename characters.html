@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>正史獵人圖鑑 | House of Belmont</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="貝爾蒙特家族首頁">
+        <span class="brand-crest" aria-hidden="true">✠</span>
+        <span class="brand-text">
+          <strong>HOUSE OF BELMONT</strong>
+          <small>遊戲正史編年與獵人圖鑑</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="主要導覽">
+        <ul>
+          <li><a href="./index.html">家族總覽</a></li>
+          <li><a href="./lineage.html">血緣族譜</a></li>
+          <li><a href="./characters.html" class="active" aria-current="page">正史獵人</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="section-tag">HUNTER ARCHIVE · 9 CANON HEROES</span>
+        <h1>正史獵人角色圖鑑</h1>
+        <p>所有關鍵劇情與結局預設鎖定。圖片區支援左右拖移切換多張立繪與截圖。</p>
+      </div>
+    </section>
+
+    <section class="controls-section">
+      <div class="container controls-bar">
+        <div class="filter-group" role="group" aria-label="角色分類篩選">
+          <button type="button" class="filter-btn active" data-filter="all">全部 (9)</button>
+          <button type="button" class="filter-btn" data-filter="belmont">貝爾蒙特直系</button>
+          <button type="button" class="filter-btn" data-filter="morris">莫里斯旁系</button>
+          <button type="button" class="filter-btn" data-filter="classic">經典動作世代</button>
+          <button type="button" class="filter-btn" data-filter="metroidvania">銀河城探索世代</button>
+        </div>
+
+        <button type="button" id="global-spoiler-btn" class="btn btn-spoiler" aria-pressed="false">
+          👁 顯示全部正史劇透
+        </button>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="character-grid" id="character-grid">
+
+          <!-- 1. 里昂·貝爾蒙特 -->
+          <article class="char-card" id="leon" data-lineage="belmont" data-genre="classic">
+            <div class="char-slider" aria-label="里昂·貝爾蒙特 圖片輪播">
+              <div class="slider-track">
+                <div class="slide-item">
+                  <img src="./images/leon-1.jpg" alt="里昂·貝爾蒙特 官方立繪" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>✠</span><small>LEON BELMONT · 1094</small></div>
+                </div>
+                <div class="slide-item">
+                  <img src="./images/leon-2.jpg" alt="里昂·貝爾蒙特 戰鬥英姿" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>⚔</span><small>SLOT 02 · 可擴充圖片欄</small></div>
+                </div>
+              </div>
+              <button type="button" class="slider-btn prev" aria-label="上一張圖片">‹</button>
+              <button type="button" class="slider-btn next" aria-label="下一張圖片">›</button>
+              <div class="slider-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="char-body">
+              <div class="char-meta-top">
+                <span class="year-badge">1094 A.D.</span>
+                <span class="lineage-tag direct">貝爾蒙特直系</span>
+              </div>
+              <h3>里昂·貝爾蒙特 <small>Leon Belmont</small></h3>
+              <p class="weapon-info"><strong>代表武器：</strong>煉金之鞭（聖鞭原始形態）</p>
+              <p class="char-summary">
+                原為十一世紀歐洲受人敬仰的年輕男爵，為拯救遭吸血鬼擄走的未婚妻莎拉，毅然放棄貴族爵位與騎士榮譽，隻身踏入「永夜之森」。
+              </p>
+
+              <div class="spoiler-box">
+                <div class="spoiler-header">
+                  <span>🔒 核心正史劇透</span>
+                  <button type="button" class="spoiler-toggle">點擊揭露</button>
+                </div>
+                <div class="spoiler-content">
+                  <p>未婚妻莎拉因遭吸血鬼初擁而自願獻出靈魂，與煉金之鞭融合使其蛻變為能毀滅暗夜眷屬的「Vampire Killer」。里昂在擊敗昔日摯友馬蒂亞斯（日後的德古拉）後，立下世代狩獵黑夜的家族誓言。</p>
+                </div>
+              </div>
+
+              <div class="char-recommend">
+                <strong>推薦補完：</strong>《惡魔城：無罪的嘆息》（PS2 / PS3 數位版）
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. 特雷弗·貝爾蒙特 -->
+          <article class="char-card" id="trevor" data-lineage="belmont" data-genre="classic">
+            <div class="char-slider" aria-label="特雷弗·貝爾蒙特 圖片輪播">
+              <div class="slider-track">
+                <div class="slide-item">
+                  <img src="./images/trevor-1.jpg" alt="特雷弗·貝爾蒙特 官方立繪" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>✠</span><small>TREVOR BELMONT · 1476</small></div>
+                </div>
+                <div class="slide-item">
+                  <img src="./images/trevor-2.jpg" alt="特雷弗·貝爾蒙特 遊戲畫面" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>⚔</span><small>SLOT 02 · 可擴充圖片欄</small></div>
+                </div>
+              </div>
+              <button type="button" class="slider-btn prev" aria-label="上一張圖片">‹</button>
+              <button type="button" class="slider-btn next" aria-label="下一張圖片">›</button>
+              <div class="slider-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="char-body">
+              <div class="char-meta-top">
+                <span class="year-badge">1476 A.D.</span>
+                <span class="lineage-tag direct">貝爾蒙特直系</span>
+              </div>
+              <h3>特雷弗·貝爾蒙特 <small>Trevor C. Belmont</small></h3>
+              <p class="weapon-info"><strong>代表武器：</strong>聖鞭 Vampire Killer、十字架、聖水</p>
+              <p class="char-summary">
+                因家族超常力量遭世人畏懼而流亡海外的獵人。當德古拉大軍血洗瓦拉幾亞、教會束手無策時，特雷弗受教皇之託重返故土討伐魔王。
+              </p>
+
+              <div class="spoiler-box">
+                <div class="spoiler-header">
+                  <span>🔒 核心正史劇透</span>
+                  <button type="button" class="spoiler-toggle">點擊揭露</button>
+                </div>
+                <div class="spoiler-content">
+                  <p>旅途中與魔法師賽法·貝爾南德斯、海盜格蘭特以及德古拉之子阿魯卡多結盟，成為史上首位正面擊敗德古拉的人類，讓貝爾蒙特從「被放逐者」重新成為瓦拉幾亞的英雄，並與賽法結為連理。</p>
+                </div>
+              </div>
+
+              <div class="char-recommend">
+                <strong>推薦補完：</strong>《惡魔城傳說》（Anniversary Collection · 全平台）
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. 蘿絲·貝爾蒙特 -->
+          <article class="char-card" id="rose" data-lineage="belmont" data-genre="metroidvania">
+            <div class="char-slider" aria-label="蘿絲·貝爾蒙特 圖片輪播">
+              <div class="slider-track">
+                <div class="slide-item">
+                  <img src="./images/rose-1.jpg" alt="蘿絲·貝爾蒙特 官方立繪" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>✠</span><small>ROSE BELMONT · 1499</small></div>
+                </div>
+                <div class="slide-item">
+                  <img src="./images/rose-2.jpg" alt="蘿絲·貝爾蒙特 戰鬥畫面" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>⚔</span><small>SLOT 02 · 可擴充圖片欄</small></div>
+                </div>
+              </div>
+              <button type="button" class="slider-btn prev" aria-label="上一張圖片">‹</button>
+              <button type="button" class="slider-btn next" aria-label="下一張圖片">›</button>
+              <div class="slider-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="char-body">
+              <div class="char-meta-top">
+                <span class="year-badge">1499 A.D.</span>
+                <span class="lineage-tag direct">貝爾蒙特直系</span>
+              </div>
+              <h3>蘿絲·貝爾蒙特 <small>Rose Belmont</small></h3>
+              <p class="weapon-info"><strong>代表武器：</strong>聖鞭 Vampire Killer、貝爾南德斯元素魔導</p>
+              <p class="char-summary">
+                特雷弗與魔法師賽法的女兒，同時繼承了貝爾蒙特家族的剛猛鞭術與貝爾南德斯一族的元素魔法血統，在十五世紀末面對嶄新的暗夜詛咒。
+              </p>
+
+              <div class="spoiler-box">
+                <div class="spoiler-header">
+                  <span>🔒 核心正史劇透</span>
+                  <button type="button" class="spoiler-toggle">點擊揭露</button>
+                </div>
+                <div class="spoiler-content">
+                  <p>1499 年，距離父親特雷弗擊敗德古拉僅過 23 年，巴黎與歐洲大陸再度被異變籠罩。蘿絲揮舞聖鞭踏入詛咒深處，相關核心結局請於 2026 新作《貝爾蒙特的詛咒》中親自體驗。</p>
+                </div>
+              </div>
+
+              <div class="char-recommend">
+                <strong>推薦補完：</strong>《惡魔城：貝爾蒙特的詛咒》（PC / Switch / PS5 / Xbox）
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. 克里斯多福·貝爾蒙特 -->
+          <article class="char-card" id="christopher" data-lineage="belmont" data-genre="classic">
+            <div class="char-slider" aria-label="克里斯多福·貝爾蒙特 圖片輪播">
+              <div class="slider-track">
+                <div class="slide-item">
+                  <img src="./images/christopher-1.jpg" alt="克里斯多福·貝爾蒙特 官方立繪" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>✠</span><small>CHRISTOPHER · 1576</small></div>
+                </div>
+                <div class="slide-item">
+                  <img src="./images/christopher-2.jpg" alt="克里斯多福·貝爾蒙特 遊戲截圖" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>⚔</span><small>SLOT 02 · 可擴充圖片欄</small></div>
+                </div>
+              </div>
+              <button type="button" class="slider-btn prev" aria-label="上一張圖片">‹</button>
+              <button type="button" class="slider-btn next" aria-label="下一張圖片">›</button>
+              <div class="slider-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="char-body">
+              <div class="char-meta-top">
+                <span class="year-badge">1576 – 1591 A.D.</span>
+                <span class="lineage-tag direct">貝爾蒙特直系</span>
+              </div>
+              <h3>克里斯多福·貝爾蒙特 <small>Christopher Belmont</small></h3>
+              <p class="weapon-info"><strong>代表武器：</strong>聖鞭 Vampire Killer（火焰強化形態）</p>
+              <p class="char-summary">
+                特雷弗百餘年後的直系後裔，在德古拉百年復活週期到來時挺身而出，成為史上少數在一生中兩度與德古拉正面交鋒並凱旋的家主。
+              </p>
+
+              <div class="spoiler-box">
+                <div class="spoiler-header">
+                  <span>🔒 核心正史劇透</span>
+                  <button type="button" class="spoiler-toggle">點擊揭露</button>
+                </div>
+                <div class="spoiler-content">
+                  <p>1576 年擊敗德古拉後，殘存的魔王靈魂潛伏十五年，於 1591 年在成年禮上附身控制其子索雷尤。已步入中年的克里斯多福再度揮鞭攻入四座元素城堡，親手救回兒子並徹底消滅德古拉。</p>
+                </div>
+              </div>
+
+              <div class="char-recommend">
+                <strong>推薦補完：</strong>《德古拉傳說 I & II》（Anniversary Collection · 全平台）
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. 西蒙·貝爾蒙特 -->
+          <article class="char-card" id="simon" data-lineage="belmont" data-genre="classic">
+            <div class="char-slider" aria-label="西蒙·貝爾蒙特 圖片輪播">
+              <div class="slider-track">
+                <div class="slide-item">
+                  <img src="./images/simon-1.jpg" alt="西蒙·貝爾蒙特 官方立繪" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>✠</span><small>SIMON BELMONT · 1691</small></div>
+                </div>
+                <div class="slide-item">
+                  <img src="./images/simon-2.jpg" alt="西蒙·貝爾蒙特 經典造型" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>⚔</span><small>SLOT 02 · 可擴充圖片欄</small></div>
+                </div>
+              </div>
+              <button type="button" class="slider-btn prev" aria-label="上一張圖片">‹</button>
+              <button type="button" class="slider-btn next" aria-label="下一張圖片">›</button>
+              <div class="slider-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="char-body">
+              <div class="char-meta-top">
+                <span class="year-badge">1691 – 1698 A.D.</span>
+                <span class="lineage-tag direct">貝爾蒙特直系</span>
+              </div>
+              <h3>西蒙·貝爾蒙特 <small>Simon Belmont</small></h3>
+              <p class="weapon-info"><strong>代表武器：</strong>聖鞭 Vampire Killer、迴旋鏢、戰斧</p>
+              <p class="char-summary">
+                貝爾蒙特家族知名度最高的傳奇家主。1691 年復活節之夜，22 歲的西蒙不依賴任何夥伴，憑一己之力單槍匹馬攻入惡魔城擊潰德古拉。
+              </p>
+
+              <div class="spoiler-box">
+                <div class="spoiler-header">
+                  <span>🔒 核心正史劇透</span>
+                  <button type="button" class="spoiler-toggle">點擊揭露</button>
+                </div>
+                <div class="spoiler-content">
+                  <p>1691 年決戰時背部遭德古拉下達致命死神血咒，身體逐年衰弱。七年後（1698 年），西蒙踏遍外西凡尼亞尋回五件德古拉遺骸並於廢墟中焚毀，親手斬斷詛咒、挽救自身性命與家族血脈。</p>
+                </div>
+              </div>
+
+              <div class="char-recommend">
+                <strong>推薦補完：</strong>《惡魔城 I & II》（Anniversary Collection · 全平台）
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. 祖斯特·貝爾蒙特 -->
+          <article class="char-card" id="juste" data-lineage="belmont" data-genre="metroidvania">
+            <div class="char-slider" aria-label="祖斯特·貝爾蒙特 圖片輪播">
+              <div class="slider-track">
+                <div class="slide-item">
+                  <img src="./images/juste-1.jpg" alt="祖斯特·貝爾蒙特 官方立繪" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>✠</span><small>JUSTE BELMONT · 1748</small></div>
+                </div>
+                <div class="slide-item">
+                  <img src="./images/juste-2.jpg" alt="祖斯特·貝爾蒙特 魔法陣" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>⚔</span><small>SLOT 02 · 可擴充圖片欄</small></div>
+                </div>
+              </div>
+              <button type="button" class="slider-btn prev" aria-label="上一張圖片">‹</button>
+              <button type="button" class="slider-btn next" aria-label="下一張圖片">›</button>
+              <div class="slider-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="char-body">
+              <div class="char-meta-top">
+                <span class="year-badge">1748 A.D.</span>
+                <span class="lineage-tag direct">貝爾蒙特直系</span>
+              </div>
+              <h3>祖斯特·貝爾蒙特 <small>Juste Belmont</small></h3>
+              <p class="weapon-info"><strong>代表武器：</strong>聖鞭 Vampire Killer、五大元素魔導書</p>
+              <p class="char-summary">
+                傳奇獵人西蒙的孫子，18 歲便正式繼承聖鞭的天才少年。繼承濃厚的貝爾南德斯魔導血統，能將副武器與元素魔法結合施展華麗法術。
+              </p>
+
+              <div class="spoiler-box">
+                <div class="spoiler-header">
+                  <span>🔒 核心正史劇透</span>
+                  <button type="button" class="spoiler-toggle">點擊揭露</button>
+                </div>
+                <div class="spoiler-content">
+                  <p>為拯救被擄走的青梅竹馬莉蒂，祖斯特踏入雙重結構的詭異城堡，發現幕後黑手竟是因嫉妒其天賦而遭德古拉遺骸蠱惑的摯友馬克西姆。最終祖斯特擊碎邪念，成功救回兩位摯友。</p>
+                </div>
+              </div>
+
+              <div class="char-recommend">
+                <strong>推薦補完：</strong>《惡魔城：白夜協奏曲》（Advance Collection · 全平台）
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. 里希特·貝爾蒙特 -->
+          <article class="char-card" id="richter" data-lineage="belmont" data-genre="metroidvania">
+            <div class="char-slider" aria-label="里希特·貝爾蒙特 圖片輪播">
+              <div class="slider-track">
+                <div class="slide-item">
+                  <img src="./images/richter-1.jpg" alt="里希特·貝爾蒙特 官方立繪" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>✠</span><small>RICHTER BELMONT · 1792</small></div>
+                </div>
+                <div class="slide-item">
+                  <img src="./images/richter-2.jpg" alt="里希特·貝爾蒙特 月下造型" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>⚔</span><small>SLOT 02 · 可擴充圖片欄</small></div>
+                </div>
+              </div>
+              <button type="button" class="slider-btn prev" aria-label="上一張圖片">‹</button>
+              <button type="button" class="slider-btn next" aria-label="下一張圖片">›</button>
+              <div class="slider-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="char-body">
+              <div class="char-meta-top">
+                <span class="year-badge">1792 – 1797 A.D.</span>
+                <span class="lineage-tag direct">貝爾蒙特直系</span>
+              </div>
+              <h3>里希特·貝爾蒙特 <small>Richter Belmont</small></h3>
+              <p class="weapon-info"><strong>代表武器：</strong>聖鞭 Vampire Killer、必殺技 Item Crash</p>
+              <p class="char-summary">
+                十八世紀末正義感極強的熱血獵人，體術與必殺技威力堪稱歷代之最。1792 年為救出愛人安妮特與少女瑪莉亞，率領聖鞭攻破惡魔城。
+              </p>
+
+              <div class="spoiler-box">
+                <div class="spoiler-header">
+                  <span>🔒 核心正史劇透</span>
+                  <button type="button" class="spoiler-toggle">點擊揭露</button>
+                </div>
+                <div class="spoiler-content">
+                  <p>1797 年遭暗黑神官沙夫特洗腦控制，自封惡魔城城主企圖復活德古拉；所幸在阿魯卡多與瑪莉亞協助下恢復神智。因深感自身弱點與血脈預言，里希特決定將聖鞭託付給旁系莫里斯家族，並退出歷史舞台兩百年。</p>
+                </div>
+              </div>
+
+              <div class="char-recommend">
+                <strong>推薦補完：</strong>《血之輪迴》《月下夜想曲》（Castlevania Requiem · PS4/PS5）
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. 約翰＆喬納森·莫里斯 -->
+          <article class="char-card" id="john-jonathan" data-lineage="morris" data-genre="metroidvania">
+            <div class="char-slider" aria-label="約翰與喬納森·莫里斯 圖片輪播">
+              <div class="slider-track">
+                <div class="slide-item">
+                  <img src="./images/morris-1.jpg" alt="喬納森與約翰·莫里斯 官方立繪" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>⚜</span><small>MORRIS CLAN · 1917–1944</small></div>
+                </div>
+                <div class="slide-item">
+                  <img src="./images/morris-2.jpg" alt="莫里斯父子戰鬥截圖" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>⚔</span><small>SLOT 02 · 可擴充圖片欄</small></div>
+                </div>
+              </div>
+              <button type="button" class="slider-btn prev" aria-label="上一張圖片">‹</button>
+              <button type="button" class="slider-btn next" aria-label="下一張圖片">›</button>
+              <div class="slider-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="char-body">
+              <div class="char-meta-top">
+                <span class="year-badge">1917 – 1944 A.D.</span>
+                <span class="lineage-tag collateral">莫里斯旁系（聖鞭代管）</span>
+              </div>
+              <h3>約翰＆喬納森·莫里斯 <small>John & Jonathan Morris</small></h3>
+              <p class="weapon-info"><strong>代表武器：</strong>聖鞭 Vampire Killer（需儀式解放真力）</p>
+              <p class="char-summary">
+                貝爾蒙特遠親莫里斯家族父子。在貝爾蒙特隱退的二十世紀兩次世界大戰期間，肩負起代管聖鞭、阻止暗黑勢力利用戰火復活德古拉的重任。
+              </p>
+
+              <div class="spoiler-box">
+                <div class="spoiler-header">
+                  <span>🔒 核心正史劇透</span>
+                  <button type="button" class="spoiler-toggle">點擊揭露</button>
+                </div>
+                <div class="spoiler-content">
+                  <p>因非直系血親，使用聖鞭真力會嚴重透支壽命。父親約翰在 1917 年擊敗伊莉莎白·巴托里後傷重早逝；兒子喬納森於 1944 年與搭檔夏洛特通過里希特記憶試煉，解放聖鞭力量擊潰吸血鬼布勞納。</p>
+                </div>
+              </div>
+
+              <div class="char-recommend">
+                <strong>推薦補完：</strong>《惡魔城：迷宮迴廊》（Dominus Collection · 全平台）
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. 尤里烏斯·貝爾蒙特 -->
+          <article class="char-card" id="julius" data-lineage="belmont" data-genre="metroidvania">
+            <div class="char-slider" aria-label="尤里烏斯·貝爾蒙特 圖片輪播">
+              <div class="slider-track">
+                <div class="slide-item">
+                  <img src="./images/julius-1.jpg" alt="尤里烏斯·貝爾蒙特 官方立繪" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>✠</span><small>JULIUS BELMONT · 1999</small></div>
+                </div>
+                <div class="slide-item">
+                  <img src="./images/julius-2.jpg" alt="尤里烏斯·貝爾蒙特 曉月造型" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>⚔</span><small>SLOT 02 · 可擴充圖片欄</small></div>
+                </div>
+              </div>
+              <button type="button" class="slider-btn prev" aria-label="上一張圖片">‹</button>
+              <button type="button" class="slider-btn next" aria-label="下一張圖片">›</button>
+              <div class="slider-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="char-body">
+              <div class="char-meta-top">
+                <span class="year-badge">1999 / 2035 A.D.</span>
+                <span class="lineage-tag direct">貝爾蒙特直系</span>
+              </div>
+              <h3>尤里烏斯·貝爾蒙特 <small>Julius Belmont</small></h3>
+              <p class="weapon-info"><strong>代表武器：</strong>聖鞭 Vampire Killer、大十字架 Grand Cross</p>
+              <p class="char-summary">
+                兩百年空白期後重掌聖鞭的二十世紀末代正統家主。2035 年以失憶男子「J」的身分現身日本白馬神社，即便年過半百仍擁有壓倒性實力。
+              </p>
+
+              <div class="spoiler-box">
+                <div class="spoiler-header">
+                  <span>🔒 核心正史劇透</span>
+                  <button type="button" class="spoiler-toggle">點擊揭露</button>
+                </div>
+                <div class="spoiler-content">
+                  <p>1999 年日全食之戰中，19 歲的尤里烏斯與阿魯卡多聯手，將惡魔城永久封印於日食之中，徹底終結德古拉輪迴（代價是聖鞭留作封印核心並失去記憶）；2035 年取回記憶與聖鞭，守護德古拉轉世少年來須蒼真。</p>
+                </div>
+              </div>
+
+              <div class="char-recommend">
+                <strong>推薦補完：</strong>《惡魔城：曉月圓舞曲》（Advance Collection · 全平台）
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>HOUSE OF BELMONT ARCHIVE · 遊戲正史導覽專題（無框架原生架構）</p>
+      <p class="footer-note">提示：將官方圖片依檔名放入 ./images/ 資料夾即可自動替換預設家徽框。</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
