@@ -1,0 +1,67 @@
+{
+  "checks": [
+    "index.html: no horizontal page overflow at 1440px",
+    "index.html: reduced motion disables smooth scrolling",
+    {
+      "page": "index.html",
+      "fontStatus": {
+        "sans": true,
+        "serif": true,
+        "webFonts": [
+          "Noto Sans TC",
+          "Noto Serif TC"
+        ]
+      }
+    },
+    "characters.html: no horizontal page overflow at 820px",
+    "characters.html: reduced motion disables smooth scrolling",
+    "820px: two character columns",
+    "Nine character cards retained",
+    "All spoilers initially hidden from assistive technology",
+    "Filter belmont: 8 visible cards and selected state",
+    "Filter morris: 1 visible cards and selected state",
+    "Filter classic: 4 visible cards and selected state",
+    "Filter metroidvania: 5 visible cards and selected state",
+    "Filter all: 9 visible cards and selected state",
+    "Individual spoiler reveal updates accessible state",
+    "Reveal all spoilers",
+    "Hide all spoilers",
+    "Next image works with reduced motion",
+    "Previous image works",
+    "320px: 1 columns, no page overflow",
+    "390px: 1 columns, no page overflow",
+    "768px: 1 columns, no page overflow",
+    "769px: 2 columns, no page overflow",
+    "1024px: 2 columns, no page overflow",
+    "1440px: 3 columns, no page overflow",
+    "Mobile navigation opens",
+    "Hash navigation reaches Morris card",
+    {
+      "page": "characters.html",
+      "fontStatus": {
+        "sans": true,
+        "serif": true,
+        "webFonts": [
+          "Noto Sans TC",
+          "Noto Serif TC"
+        ]
+      }
+    },
+    "lineage.html: no horizontal page overflow at 390px",
+    "lineage.html: reduced motion disables smooth scrolling",
+    "Lineage gap is 32px",
+    "Collateral branch retains dashed distinction",
+    {
+      "page": "lineage.html",
+      "fontStatus": {
+        "sans": true,
+        "serif": true,
+        "webFonts": [
+          "Noto Sans TC",
+          "Noto Serif TC"
+        ]
+      }
+    }
+  ],
+  "runtimeErrors": []
+}

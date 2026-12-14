@@ -1,9 +1,12 @@
+const scrollBehavior = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+
 document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
   initCharacterSliders();
   initSpoilerControls();
   initCharacterFilters();
   handleHashHighlight();
+  window.addEventListener("hashchange", handleHashHighlight);
 });
 
 /* 1. 手機版漢堡選單開合 */
@@ -53,12 +56,12 @@ function initCharacterSliders() {
     // 左右箭頭按鈕切換
     if (prevBtn) {
       prevBtn.addEventListener("click", () => {
-        track.scrollBy({ left: -track.clientWidth, behavior: "smooth" });
+        track.scrollBy({ left: -track.clientWidth, behavior: scrollBehavior() });
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener("click", () => {
-        track.scrollBy({ left: track.clientWidth, behavior: "smooth" });
+        track.scrollBy({ left: track.clientWidth, behavior: scrollBehavior() });
       });
     }
 
@@ -81,7 +84,7 @@ function initCharacterSliders() {
       // 放開滑鼠後自動對齊最近一張圖片
       const slideWidth = track.clientWidth || 1;
       const targetIndex = Math.round(track.scrollLeft / slideWidth);
-      track.scrollTo({ left: targetIndex * slideWidth, behavior: "smooth" });
+      track.scrollTo({ left: targetIndex * slideWidth, behavior: scrollBehavior() });
     };
 
     track.addEventListener("mouseleave", stopDragging);
@@ -106,8 +109,13 @@ function initSpoilerControls() {
     const btn = box.querySelector(".spoiler-toggle");
     if (!btn) return;
 
+    const content = box.querySelector(".spoiler-content");
+    btn.setAttribute("aria-expanded", "false");
+    content.setAttribute("aria-hidden", "true");
     btn.addEventListener("click", () => {
       const revealed = box.classList.toggle("is-revealed");
+      btn.setAttribute("aria-expanded", String(revealed));
+      content.setAttribute("aria-hidden", String(!revealed));
       btn.textContent = revealed ? "隱藏劇透" : "點擊揭露";
     });
   });
@@ -116,12 +124,16 @@ function initSpoilerControls() {
     globalBtn.addEventListener("click", () => {
       const revealAll = globalBtn.getAttribute("aria-pressed") !== "true";
       globalBtn.setAttribute("aria-pressed", String(revealAll));
-      globalBtn.textContent = revealAll ? "🔒 隱藏全部正史劇透" : "👁 顯示全部正史劇透";
+      globalBtn.textContent = revealAll ? "隱藏全部正史劇透" : "顯示全部正史劇透";
 
       spoilerBoxes.forEach((box) => {
         box.classList.toggle("is-revealed", revealAll);
         const btn = box.querySelector(".spoiler-toggle");
-        if (btn) btn.textContent = revealAll ? "隱藏劇透" : "點擊揭露";
+        if (btn) {
+          btn.textContent = revealAll ? "隱藏劇透" : "點擊揭露";
+          btn.setAttribute("aria-expanded", String(revealAll));
+        }
+        box.querySelector(".spoiler-content").setAttribute("aria-hidden", String(!revealAll));
       });
     });
   }
@@ -134,8 +146,13 @@ function initCharacterFilters() {
   if (filterBtns.length === 0) return;
 
   filterBtns.forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
     btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
+      filterBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.setAttribute("aria-pressed", "true");
       btn.classList.add("active");
 
       const filter = btn.dataset.filter;
@@ -154,13 +171,13 @@ function handleHashHighlight() {
   const hash = window.location.hash;
   if (!hash) return;
 
-  const targetCard = document.querySelector(hash);
+  const targetCard = document.getElementById(decodeURIComponent(hash.slice(1)));
   if (targetCard && targetCard.classList.contains("char-card")) {
     targetCard.classList.remove("is-hidden");
-    targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
-    targetCard.classList.add("highlight-pulse");
+    targetCard.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+    targetCard.classList.add("is-targeted");
     setTimeout(() => {
-      targetCard.classList.remove("highlight-pulse");
+      targetCard.classList.remove("is-targeted");
     }, 2500);
   }
 }

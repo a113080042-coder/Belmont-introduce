@@ -8,14 +8,17 @@
 ---
 
 ## 2. 視覺風格與色票變數（`style.css`）
-* **設計語言：** 古典歐洲族譜手稿風（對稱佈局、1px 古銅聖金細線框、襯線標題＋無襯線內文）。
+* **設計語言：** 古典歐洲族譜手稿風（對稱佈局、低對比中性細線框、襯線標題＋無襯線內文）；金色集中於品牌、年代與傳承線，血紅用於主要操作與劇透語意。移除背景光暈與雙重卡片框。
+* **字型載入：** 三頁共用 Google Fonts 的 Noto Sans TC（400／500／700）與 Noto Serif TC（400／700），採 `display=swap`，保留本機中文字型備援。
 * **CSS `:root` 變數：**
   * `--bg-primary: #0B0E17`（暗夜藍黑主背景）
   * `--bg-surface: #131826`（深淵石板藍卡片底色）
   * `--accent-blood: #9E1B22`（暗夜血紅強調色／CTA／劇透警告）
-  * `--accent-gold: #D4AF37`（古銅聖金細線邊框／年份／`.active` 指示線）
+  * `--accent-gold: #D4AF37`（品牌／年份／傳承線／`.active` 指示線）
   * `--text-primary: #EAE6DF`（羊皮紙白主文字）
-  * `--text-secondary: #9A958E`（褪色銀灰次要文字）
+  * `--text-secondary: #AAA59D`（褪色銀灰次要文字）
+  * `--text-muted: #969188`（輔助資訊）
+  * `--border-subtle: rgba(234, 230, 223, 0.10)`（一般卡片與分隔線）
 
 ---
 
@@ -54,19 +57,22 @@
 
 ## 5. 技術護欄與互動規格
 * **導覽列狀態：** 各分頁對應連結加上 `class="active"` 與 `aria-current="page"`，顯示 `2px solid var(--accent-gold)` 底部指示線。
-* **RWD 單欄斷點：** 鎖定 `@media (max-width: 768px)`。手機版全站轉為單欄垂直排列；`lineage.html` 降級為左側 `3px` 聖金實線（直系）與 `margin-left: 1.25rem` 血紅虛線縮排（旁系）。
+* **RWD 斷點：** 1025px 以上圖鑑／入門指南三欄，769–1024px 兩欄，768px 以下單欄並顯示漢堡選單；聖鞭介紹維持桌機兩欄、手機單欄。`lineage.html` 手機版採左側 `3px` 聖金實線（直系）與 `margin-left: 1.25rem` 血紅虛線縮排（旁系）。頁首與族譜首節點間距固定 32px。
+* **間距與操作：** 卡片內距與網格間距統一 24px，其他間距以 4px 為單位；按鈕使用 8px 圓角，提供明確 `:focus-visible`，篩選按鈕至少 44px 高。
 * **原生 JS 模組（`script.js`）：**
   1. `initMobileNav()`：768px 以下漢堡選單開合。
   2. `initCharacterSliders()`：支援滑鼠拖曳、觸控滑動、左右箭頭切換與動態圓點生成。
   3. `initSpoilerControls()`：單卡獨立切換與全域一鍵顯示／隱藏劇透遮罩。
   4. `initCharacterFilters()`：依 `all` / `belmont` / `morris` / `classic` / `metroidvania` 即時過濾卡片。
-  5. `handleHashHighlight()`：從族譜點擊跳轉（如 `characters.html#rose`）時自動定位並閃爍聖金邊框 2.5 秒。
+  5. `handleHashHighlight()`：從族譜點擊跳轉（如 `characters.html#rose`）或頁內 hash 改變時自動定位，使用靜態聖金邊框提示 2.5 秒。
+* **動態與輔助科技：** `prefers-reduced-motion` 下停用 CSS 轉場與 JS 平滑捲動；劇透開關同步 `aria-expanded` 與內容 `aria-hidden`，篩選同步 `aria-pressed`。劇透保留既有模糊遮罩與版面高度。
 
 ---
 
 ## 6. 目前開發進度與下次待辦（Next Steps）
 - [x] 完成五維度 PRD 需求訪談與架構定案
 - [x] 建立 `index.html`、`lineage.html`、`characters.html`、`style.css`、`script.js` 基礎程式碼
-- [ ] 在專案根目錄建立 `images/` 資料夾並放入 9 位角色立繪圖檔
+- [x] 在專案根目錄建立 `images/` 資料夾並放入 9 位角色立繪圖檔
 - [ ] 使用 VS Code Live Server 測試桌機與 `768px` 以下手機版 RWD 版面
+- [x] 依 unslop 局部精修，完成 Chrome 三頁截圖與 29 項排版／互動檢查（詳見 `.unslop-audit/report.md`）
 - [ ] 依實際圖片比例微調 `object-position`（避免角色頭部被裁切）或新增細節功能

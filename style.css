@@ -6,8 +6,11 @@
   --accent-blood-hover: #BD232B;
   --accent-gold: #D4AF37;
   --text-primary: #EAE6DF;
-  --text-secondary: #9A958E;
-  --border-subtle: rgba(212, 175, 55, 0.28);
+  --text-secondary: #AAA59D;
+  --text-muted: #969188;
+  --border-subtle: rgba(234, 230, 223, 0.10);
+  --border-interactive: rgba(234, 230, 223, 0.28);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
   --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -24,6 +27,8 @@ html {
   color: var(--text-primary);
   font-family: var(--font-sans);
   line-height: 1.65;
+  line-break: strict;
+  overflow-wrap: anywhere;
 }
 
 body {
@@ -31,7 +36,6 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
-  background-image: radial-gradient(circle at 50% 0%, rgba(158, 27, 34, 0.14), transparent 55%);
 }
 
 main {
@@ -55,8 +59,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(11, 14, 23, 0.94);
-  backdrop-filter: blur(8px);
+  background: var(--bg-primary);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -64,7 +67,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 70px;
+  min-height: 72px;
 }
 
 .brand {
@@ -77,8 +80,8 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border: 1px solid var(--accent-gold);
   color: var(--accent-gold);
   font-size: 1.25rem;
@@ -115,9 +118,9 @@ a {
 .site-nav a {
   position: relative;
   padding: 0.5rem 0;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--text-secondary);
-  transition: color 0.2s ease;
+  transition: color 160ms var(--ease);
 }
 
 .site-nav a:hover,
@@ -127,7 +130,7 @@ a {
 
 .site-nav a.active {
   color: var(--accent-gold);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .site-nav a.active::after {
@@ -144,7 +147,7 @@ a {
   display: none;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   width: 40px;
   height: 40px;
   background: transparent;
@@ -158,7 +161,7 @@ a {
   width: 100%;
   height: 2px;
   background-color: var(--accent-gold);
-  transition: transform 0.25s ease;
+  transition: transform 160ms var(--ease);
 }
 
 /* ===== 按鈕與通用區塊 ===== */
@@ -167,32 +170,31 @@ a {
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.5rem;
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 500;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease);
 }
 
 .btn-primary {
   background-color: var(--accent-blood);
-  border-color: var(--accent-gold);
+  border-color: var(--accent-blood);
   color: var(--text-primary);
 }
 
 .btn-primary:hover {
   background-color: var(--accent-blood-hover);
-  box-shadow: 0 0 18px rgba(158, 27, 34, 0.55);
 }
 
 .btn-outline {
   background-color: transparent;
-  border-color: var(--accent-gold);
-  color: var(--accent-gold);
+  border-color: var(--border-interactive);
+  color: var(--text-primary);
 }
 
 .btn-outline:hover {
-  background-color: rgba(212, 175, 55, 0.12);
+  background-color: var(--bg-elevated);
 }
 
 .section-block {
@@ -207,15 +209,16 @@ a {
 }
 
 .page-header {
+  margin-bottom: 0;
   padding: 3.5rem 0 1.5rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .section-tag {
   display: inline-block;
-  font-family: var(--font-serif);
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
   color: var(--accent-gold);
   margin-bottom: 0.5rem;
 }
@@ -223,7 +226,8 @@ a {
 h1, h2, h3 {
   font-family: var(--font-serif);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
 .section-header h2,
@@ -235,6 +239,10 @@ h1, h2, h3 {
 .section-header p,
 .page-header p {
   color: var(--text-secondary);
+}
+
+.page-header + .section-block {
+  padding-top: 32px;
 }
 
 /* ===== 首頁 Hero 與卡片 ===== */
@@ -251,23 +259,23 @@ h1, h2, h3 {
 .latin-motto {
   font-family: var(--font-serif);
   color: var(--accent-gold);
-  letter-spacing: 0.22em;
-  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  font-size: 0.875rem;
   margin-bottom: 1rem;
 }
 
 .hero h1 {
-  font-size: 2.6rem;
+  font-size: 2.5rem;
   margin-bottom: 1.25rem;
 }
 
 .hero h1 span {
-  color: var(--accent-gold);
+  color: var(--text-primary);
 }
 
 .hero-desc {
   color: var(--text-secondary);
-  font-size: 1.05rem;
+  font-size: 1.125rem;
   margin-bottom: 2rem;
 }
 
@@ -280,63 +288,54 @@ h1, h2, h3 {
 
 .lore-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
 .guide-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
 .manuscript-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  padding: 1.75rem;
+  padding: 24px;
   position: relative;
 }
 
-.manuscript-card::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(212, 175, 55, 0.12);
-  pointer-events: none;
-}
-
 .manuscript-card h3 {
-  color: var(--accent-gold);
-  font-size: 1.2rem;
+  color: var(--text-primary);
+  font-size: 1.25rem;
   margin-bottom: 0.75rem;
 }
 
 .manuscript-card p {
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .badge {
   display: inline-block;
-  background-color: var(--accent-blood);
-  color: var(--text-primary);
+  color: var(--text-secondary);
   font-size: 0.75rem;
-  padding: 0.2rem 0.65rem;
-  margin-bottom: 0.85rem;
-  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  margin-bottom: 12px;
+  letter-spacing: 0;
 }
 
 .meta-list {
   list-style: none;
-  margin-top: 1.15rem;
+  margin-top: 16px;
   padding-top: 1rem;
   border-top: 1px solid var(--border-subtle);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   color: var(--text-primary);
 }
 
 .meta-list li + li {
-  margin-top: 0.45rem;
+  margin-top: 8px;
 }
 
 /* ===== 血緣家族樹 (lineage.html) ===== */
@@ -345,7 +344,7 @@ h1, h2, h3 {
   justify-content: center;
   gap: 2rem;
   margin-top: 1.25rem;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
 }
 
@@ -358,7 +357,7 @@ h1, h2, h3 {
 .line-solid,
 .line-dashed {
   display: inline-block;
-  width: 26px;
+  width: 28px;
   height: 0;
 }
 
@@ -381,21 +380,23 @@ h1, h2, h3 {
 .tree-node {
   width: 100%;
   background-color: var(--bg-surface);
-  border: 1px solid var(--accent-gold);
-  padding: 1.35rem 1.75rem;
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--accent-gold);
+  padding: 24px;
   text-align: center;
   position: relative;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
 }
 
 .tree-node:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.16);
+  background-color: var(--bg-elevated);
+  border-color: var(--border-interactive);
+  border-left-color: var(--accent-gold);
 }
 
 .tree-node h2 {
-  font-size: 1.3rem;
-  margin: 0.25rem 0 0.4rem;
+  font-size: 1.25rem;
+  margin: 4px 0 8px;
 }
 
 .tree-node h2 a:hover {
@@ -406,22 +407,23 @@ h1, h2, h3 {
 .node-year {
   font-family: var(--font-serif);
   color: var(--accent-gold);
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .node-role {
   color: var(--text-secondary);
-  font-size: 0.92rem;
+  font-size: 1rem;
   margin-bottom: 0.5rem;
 }
 
 .node-game {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--text-primary);
   background: rgba(255, 255, 255, 0.06);
-  padding: 0.15rem 0.6rem;
+  padding: 4px 8px;
 }
 
 .tree-connector {
@@ -435,11 +437,11 @@ h1, h2, h3 {
   margin: 0.5rem 0;
   padding: 1.25rem 1.25rem 1.25rem 2.25rem;
   border-left: 2px dashed var(--accent-blood);
-  background: rgba(158, 27, 34, 0.06);
+  background: transparent;
 }
 
 .branch-note {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--accent-gold);
   margin-bottom: 0.75rem;
 }
@@ -475,26 +477,31 @@ h1, h2, h3 {
   background: var(--bg-surface);
   color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
-  padding: 0.5rem 0.95rem;
-  font-size: 0.88rem;
+  padding: 8px 16px;
+  font-size: 0.875rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease);
 }
 
-.filter-btn:hover,
+.filter-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
 .filter-btn.active {
-  background: var(--accent-gold);
-  color: var(--bg-primary);
-  border-color: var(--accent-gold);
-  font-weight: 600;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-interactive);
+  box-shadow: inset 0 -2px 0 var(--accent-gold);
+  font-weight: 500;
 }
 
 .btn-spoiler {
   background: var(--bg-surface);
   border: 1px solid var(--accent-blood);
   color: var(--text-primary);
-  padding: 0.55rem 1.1rem;
-  font-size: 0.88rem;
+  padding: 8px 16px;
+  font-size: 0.875rem;
 }
 
 .btn-spoiler[aria-pressed="true"] {
@@ -503,30 +510,27 @@ h1, h2, h3 {
 
 .character-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .char-card {
+  min-width: 0;
+  scroll-margin-top: 96px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: border-color 0.25s ease;
+  transition: border-color 160ms var(--ease);
 }
 
 .char-card.is-hidden {
   display: none;
 }
 
-.char-card.highlight-pulse {
-  animation: goldPulse 2.5s ease;
-}
-
-@keyframes goldPulse {
-  0%, 100% { box-shadow: none; border-color: var(--border-subtle); }
-  25%, 75% { box-shadow: 0 0 25px rgba(212, 175, 55, 0.65); border-color: var(--accent-gold); }
+.char-card.is-targeted {
+  border-color: var(--accent-gold);
 }
 
 /* ===== 固定比例左右拖移圖片 Slider ===== */
@@ -588,8 +592,8 @@ h1, h2, h3 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
-  background: radial-gradient(circle, #182035 0%, #090C14 100%);
+  gap: 12px;
+  background: var(--bg-surface);
   color: var(--accent-gold);
   padding: 1rem;
   text-align: center;
@@ -602,7 +606,7 @@ h1, h2, h3 {
 
 .crest-fallback small {
   font-family: var(--font-serif);
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
   font-size: 0.75rem;
   color: var(--text-secondary);
 }
@@ -635,55 +639,56 @@ h1, h2, h3 {
 
 .slider-dots {
   position: absolute;
-  bottom: 10px;
+  bottom: 12px;
   left: 0;
   right: 0;
   z-index: 5;
   display: flex;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .slider-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: rgba(234, 230, 223, 0.35);
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background 160ms var(--ease), transform 160ms var(--ease);
 }
 
 .slider-dot.active {
   background: var(--accent-gold);
-  transform: scale(1.25);
 }
 
 /* ===== 角色文字與防劇透區塊 ===== */
 .char-body {
-  padding: 1.4rem;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .char-meta-top {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.65rem;
+  margin-bottom: 12px;
 }
 
 .year-badge {
-  font-family: var(--font-serif);
-  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
   color: var(--accent-gold);
 }
 
 .lineage-tag {
-  font-size: 0.74rem;
-  padding: 0.15rem 0.5rem;
-  border: 1px solid var(--accent-gold);
-  color: var(--accent-gold);
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
 }
 
 .lineage-tag.collateral {
@@ -692,26 +697,26 @@ h1, h2, h3 {
 }
 
 .char-body h3 {
-  font-size: 1.22rem;
+  font-size: 1.25rem;
   margin-bottom: 0.5rem;
 }
 
 .char-body h3 small {
   display: block;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--text-secondary);
 }
 
 .weapon-info {
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   color: var(--text-primary);
   margin-bottom: 0.75rem;
 }
 
 .char-summary {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--text-secondary);
   margin-bottom: 1rem;
 }
@@ -721,16 +726,18 @@ h1, h2, h3 {
   border: 1px solid rgba(158, 27, 34, 0.55);
   background: rgba(158, 27, 34, 0.08);
   padding: 0.75rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 16px;
 }
 
 .spoiler-header {
+  flex-wrap: wrap;
+  gap: 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: #E58E93;
-  margin-bottom: 0.45rem;
+  margin-bottom: 8px;
 }
 
 .spoiler-toggle {
@@ -738,16 +745,15 @@ h1, h2, h3 {
   border: none;
   color: var(--text-primary);
   font-size: 0.75rem;
-  padding: 0.2rem 0.55rem;
+  padding: 4px 12px;
   cursor: pointer;
 }
 
 .spoiler-content p {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--text-primary);
   filter: blur(5px);
   user-select: none;
-  transition: filter 0.25s ease;
 }
 
 .spoiler-box.is-revealed .spoiler-content p {
@@ -756,9 +762,9 @@ h1, h2, h3 {
 }
 
 .char-recommend {
-  font-size: 0.82rem;
-  color: var(--accent-gold);
-  padding-top: 0.7rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  padding-top: 12px;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -767,20 +773,20 @@ h1, h2, h3 {
   border-top: 1px solid var(--border-subtle);
   padding: 2.25rem 0;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
 }
 
 .footer-note {
   max-width: 720px;
-  margin: 0.45rem auto 0;
-  font-size: 0.78rem;
+  margin: 8px auto 0;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
 .footer-author {
-  margin-top: 0.65rem;
-  font-size: 0.82rem;
+  margin-top: 12px;
+  font-size: 0.875rem;
   color: var(--text-primary);
 }
 
@@ -788,7 +794,7 @@ h1, h2, h3 {
   color: var(--accent-gold);
   border-bottom: 1px solid rgba(212, 175, 55, 0.45);
   padding-bottom: 1px;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
 }
 
 .footer-link:hover {
@@ -796,15 +802,26 @@ h1, h2, h3 {
   border-bottom-color: var(--accent-gold);
 }
 
+/* 平板保留可閱讀的卡片寬度，手機延續單欄 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .character-grid, .guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ===== RWD 響應式斷點 (max-width: 768px) ===== */
 @media (max-width: 768px) {
+  .section-block { padding: 40px 0; }
+  .page-header { padding-top: 40px; }
+  .hero-actions .btn { flex: 1 1 240px; }
+
   .nav-toggle {
     display: flex;
   }
 
   .site-nav {
     position: absolute;
-    top: 70px;
+    top: 100%;
     left: 0;
     right: 0;
     background: var(--bg-primary);
@@ -827,7 +844,7 @@ h1, h2, h3 {
   }
 
   .hero h1 {
-    font-size: 1.85rem;
+    font-size: 1.875rem;
   }
 
   .lore-grid,
@@ -870,4 +887,31 @@ h1, h2, h3 {
   .btn-spoiler {
     width: 100%;
   }
+}
+button { font-family: inherit; }
+button, .btn { border-radius: 8px; }
+.btn, .filter-btn { min-height: 44px; }
+.spoiler-toggle { min-height: 36px; flex-shrink: 0; }
+.slider-btn { width: 40px; height: 40px; }
+.spoiler-content p { pointer-events: none; }
+.spoiler-box.is-revealed .spoiler-content p { pointer-events: auto; }
+.brand-text small, .crest-fallback small { color: var(--text-muted); }
+.legend-item i { flex-shrink: 0; }
+.node-year, .year-badge { white-space: nowrap; }
+.char-card:focus-within { border-color: var(--border-interactive); }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 4px;
+}
+.slider-btn:focus-visible { outline-offset: -4px; }
+.site-nav a { display: inline-block; }
+@media (max-width: 400px) {
+  .brand-text strong { font-size: 0.875rem; letter-spacing: 0.04em; }
+  .brand { gap: 8px; }
+  .brand-crest { width: 28px; height: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }

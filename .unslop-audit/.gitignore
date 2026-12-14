@@ -1,0 +1,5 @@
+# Temporary local Chrome state, separate from the audit evidence.
+chrome-profile/
+verify-profile*/
+chrome-verify.log
+__pycache__/
