@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>里希特·貝爾蒙特 | House of Belmont</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="貝爾蒙特家族首頁">
+        <span class="brand-crest" aria-hidden="true">✠</span>
+        <span class="brand-text">
+          <strong>HOUSE OF BELMONT</strong>
+          <small>遊戲正史編年與獵人圖鑑</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="主要導覽">
+        <ul><li><a href="./index.html">首頁</a></li>
+<li><a href="./family.html">家族起源</a></li>
+<li><a href="./whip.html">聖鞭傳承</a></li>
+<li><a href="./lineage.html">血緣族譜</a></li>
+<li><a href="./characters.html" class="active">正史獵人</a></li>
+<li><a href="./guide.html">遊戲入門</a></li>
+</ul>
+      </nav>
+    </div>
+  </header>
+
+  <main><div class="container profile"><a href="./characters.html#richter">← 返回獵人名錄</a><article class="char-card" id="richter" data-lineage="belmont" data-genre="metroidvania">
+            <div class="char-slider" aria-label="里希特·貝爾蒙特 圖片輪播">
+              <div class="slider-track">
+                <div class="slide-item">
+                  <img src="./images/richter-1.jpg" alt="里希特·貝爾蒙特 官方立繪" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span>✠</span><small>RICHTER BELMONT · 1792</small></div>
+                </div>
+                <div class="slide-item">
+                  <img src="./images/richter-2.jpg" alt="里希特·貝爾蒙特 月下造型" loading="lazy" onerror="this.style.display='none'">
+                  <div class="crest-fallback"><span aria-hidden="true">✠</span><small>里希特·貝爾蒙特 月下造型 · 圖片暫時無法顯示</small></div>
+                </div>
+              </div>
+              <button type="button" class="slider-btn prev" aria-label="上一張圖片">‹</button>
+              <button type="button" class="slider-btn next" aria-label="下一張圖片">›</button>
+              <div class="slider-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="char-body">
+              <div class="char-meta-top">
+                <span class="year-badge">1792 – 1797 A.D.</span>
+                <span class="lineage-tag direct">貝爾蒙特直系</span>
+              </div>
+              <h1>里希特·貝爾蒙特 <small>Richter Belmont</small></h1>
+              <p class="weapon-info"><strong>代表武器：</strong>聖鞭 Vampire Killer、必殺技 Item Crash</p>
+              <p class="char-summary">
+                十八世紀末正義感極強的熱血獵人，體術與必殺技威力堪稱歷代之最。1792 年為救出愛人安妮特與少女瑪莉亞，揮舞聖鞭攻入惡魔城。
+              </p>
+
+              <div class="spoiler-box">
+                <div class="spoiler-header">
+                  <span>核心正史劇透</span>
+                  <button type="button" class="spoiler-toggle">點擊揭露</button>
+                </div>
+                <div class="spoiler-content">
+                  <p>1797 年遭暗黑神官沙夫特洗腦控制，自封惡魔城城主企圖復活德古拉；所幸在阿魯卡多與瑪莉亞協助下恢復神智。因深感自身弱點與血脈預言，里希特決定將聖鞭託付給旁系莫里斯家族，並退出歷史舞台兩百年。</p>
+                </div>
+              </div>
+
+              <div class="char-recommend">
+                <strong>推薦補完：</strong>《血之輪迴》《月下夜想曲》（Castlevania Requiem · PS4/PS5）
+              </div>
+            </div>
+          </article></div></main>
+<footer class="site-footer">
+    <div class="container footer-inner">
+      <p>HOUSE OF BELMONT ARCHIVE · 《惡魔城》貝爾蒙特家族正史導覽專題</p>
+      <p class="footer-note">版權聲明：本網站所引用之角色立繪與圖片素材均來自官方作品，版權歸原著作權人（Konami 等）所有；本網站僅供新玩家了解與參考《惡魔城》貝爾蒙特家族之血脈脈絡，不作任何商業用途。</p>
+      <p class="footer-author">
+        製作者個人介紹網頁：<a href="https://a113080042-coder.github.io/" target="_blank" rel="noopener noreferrer" class="footer-link">https://a113080042-coder.github.io/</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

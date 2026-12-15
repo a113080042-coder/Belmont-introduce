@@ -696,12 +696,12 @@ h1, h2, h3 {
   color: #E26D73;
 }
 
-.char-body h3 {
+.char-body h1 {
   font-size: 1.25rem;
   margin-bottom: 0.5rem;
 }
 
-.char-body h3 small {
+.char-body h1 small {
   display: block;
   font-family: var(--font-sans);
   font-size: 0.875rem;
@@ -914,4 +914,93 @@ a:focus-visible, button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+/* 首頁與閱讀版面 */
+.cover,.profile .char-card{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5vw}
+.cover{min-height:calc(100svh - 74px);padding-block:40px}
+.cover h1{font-size:clamp(36px,5.6vw,78px);line-height:1.35}
+.cover h1 span{display:block;font-size:.51em;color:var(--accent-gold);margin-top:12px}
+.actions,.directory .filter-group{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.cover figure,.portrait{position:relative;display:grid;place-items:center;overflow:hidden;color:var(--accent-gold);background:var(--bg-surface)}
+.cover figure{margin:0 auto;width:min(100%,49vh,460px);aspect-ratio:3/4;border-radius:50% 50% 0 0/38% 38% 0 0;border:1px solid #897441;outline:1px solid #89744166;outline-offset:7px;font-size:110px}
+.cover img,.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.story,.directory,.profile{padding-block:clamp(32px,6vw,88px)}
+.story{max-width:680px}
+.story h1,.directory h1{font-size:clamp(32px,4vw,48px)}
+.story h2{margin:42px 0 16px;font-size:1.45rem}
+.story p{line-height:2;margin:18px 0;font-size:1.07rem}
+.story a,.profile>a,.directory small,.directory .char-card:hover h2{color:var(--accent-gold)}
+.nextlink{display:block;border-top:1px solid var(--border-subtle);padding-top:22px;margin-top:40px}
+.directory{max-width:860px}
+.directory .filter-group{margin:22px 0 30px;gap:8px}
+.directory .char-card{display:grid;grid-template-columns:88px 1fr auto;gap:24px;align-items:center;padding:22px 0;border:0;border-top:1px solid var(--border-subtle);background:none;color:inherit}
+.directory .is-hidden{display:none}
+.directory .is-targeted{border-color:var(--accent-gold)}
+.portrait{width:100%;aspect-ratio:1;border-radius:50%;font:26px var(--font-serif)}
+.directory h2{font-size:1.2rem;margin:2px 0}
+.directory p{font-size:.94rem;color:var(--text-secondary)}
+.profile{max-width:1040px}
+.profile .char-card{grid-template-columns:4fr 5fr;margin-top:28px;background:none;border:none;align-items:start}
+.profile .char-body{padding:0;min-width:0}
+.profile h1{font-size:clamp(24px,3vw,36px)}
+.profile .slide-item img{object-fit:contain;object-position:center}
+@media(max-width:1000px){.brand small{display:none}.site-nav ul{gap:12px}.site-nav a{font-size:14px}}
+@media(max-width:768px){
+.cover,.profile .char-card{grid-template-columns:1fr}
+.cover{min-height:0;text-align:center;gap:32px}
+.cover figure{grid-row:1;width:min(68vw,34svh)}
+.actions{justify-content:center;margin-top:24px;gap:8px}
+.actions .btn{font-size:14px;padding:12px}
+.directory .char-card{grid-template-columns:62px 1fr auto;gap:12px}
+.directory h2{font-size:1.05rem}
+.directory p{font-size:.875rem}
+.profile .char-slider{max-width:340px;margin:auto}
+}
+
+/* 聖鞭圖盤 */
+.gallery{text-align:center;padding:24px 0 28px;border-bottom:1px solid var(--border-subtle);margin-bottom:32px}
+.dial{position:relative;width:min(100%,440px);aspect-ratio:1;margin:auto;border-radius:50%;border:1px solid #897441;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;background:repeating-conic-gradient(#947948 0deg .4deg,transparent .4deg 5deg)}
+.dial:active{cursor:grabbing}
+.dial:before,.dial:after{content:"";position:absolute;inset:2%;border:1px solid #715f3d;border-radius:50%;background:var(--bg-primary)}
+.dial:after{inset:23%;background:#171d2c;box-shadow:0 0 0 5px #0b0e17,0 0 0 6px #493e2b}
+.ring{position:absolute;inset:0;transform:rotate(var(--spin));z-index:1}
+.dial img{-webkit-user-drag:none;image-rendering:pixelated}
+.ring img{position:absolute;left:40%;top:40%;width:20%;height:20%;padding:2%;border-radius:50%;border:1px solid #60553f;background:#1c2230;object-fit:contain;cursor:pointer;transform:rotate(var(--angle)) translateY(-181%) rotate(calc(-1 * var(--angle) - var(--spin)))}
+.ring img.selected{border:2px solid var(--accent-gold);background:#302b23}
+.focus-art{position:absolute;z-index:2;width:49%;height:33%;top:33.5%;left:25.5%;object-fit:contain;pointer-events:none}
+.dial-controls{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;margin:20px auto 14px;max-width:500px}
+.dial-controls button{font:32px Georgia;color:var(--accent-gold);height:44px;border:1px solid #867345;border-radius:50%;background:transparent;cursor:pointer}
+.dial-controls button:hover{background:#29251e}
+.dial-controls strong{display:block;font:700 clamp(18px,4vw,24px)/1.6 var(--font-serif)}
+.dial-controls small{color:var(--accent-gold);font-variant-numeric:tabular-nums}
+.gallery select{width:min(100%,360px);padding:10px;background:var(--bg-surface);color:inherit;border:1px solid #504935;font-size:16px;text-overflow:ellipsis}
+.gallery details,.credits,.dial-controls span{font-size:14px;color:var(--text-secondary)}
+.gallery summary{cursor:pointer}
+.credits{margin:14px 0 6px}
+@media(prefers-reduced-motion:no-preference){.ring,.ring img{transition:transform .46s cubic-bezier(.22,.8,.32,1)}}
+
+/* 入門遊戲抽選 */
+.draw{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:36px 5%;margin:0 auto 48px;background:var(--bg-surface);border-block:1px solid var(--border-subtle)}
+.draw-stage{display:grid;grid-template-columns:100%;place-items:center;height:310px;min-width:0}
+.draw-stage img{grid-area:1/1;width:55%;height:245px;object-fit:contain;filter:drop-shadow(0 8px 10px #0007)}
+.draw-stage img:first-child{transform:translateX(-33%) rotate(-12deg)}
+.draw-stage img:nth-child(2){transform:translateX(33%) rotate(12deg)}
+.draw-stage img:nth-child(3){transform:translateY(10%)}
+.drawn .draw-stage img{width:100%;height:300px;transform:none}
+.draw-copy small{color:var(--accent-gold)}
+.draw-copy h2{margin:6px 0;font-size:clamp(24px,3vw,36px)}
+.draw-en{color:var(--text-secondary);font:18px/1.4 Georgia,serif}
+.draw-copy p{margin:16px 0 24px;max-width:26em;line-height:1.8}
+.draw-copy a{margin-left:16px;font-size:13px;color:var(--text-secondary)}
+@media(prefers-reduced-motion:no-preference){
+.drawn .draw-stage img{animation:uncover .32s ease-out}
+@keyframes uncover{from{opacity:.2;transform:translateY(8px) rotate(-5deg)}}
+}
+@media(max-width:760px){
+.draw{grid-template-columns:100%;gap:22px;text-align:center;padding:24px 14px}
+.draw-stage{height:220px;width:min(100%,320px);margin:auto}
+.draw-stage img{height:174px}
+.drawn .draw-stage img{height:220px}
+.draw-copy p{margin:12px auto 18px}
 }
