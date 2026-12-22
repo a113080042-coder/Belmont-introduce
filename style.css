@@ -1007,3 +1007,183 @@ a:focus-visible, button:focus-visible {
 
 /* Character archive: scoped to directory and profile, not homepage. */
 .directory{max-width:1040px}.directory .char-card{grid-template-columns:clamp(96px,18vw,180px) minmax(0,1fr) auto;gap:clamp(14px,3vw,36px);padding:24px 0;text-decoration:none}.directory .portrait{border-radius:0;aspect-ratio:3/4;background:transparent}.directory .portrait img{object-fit:contain;object-position:center}.directory small{font-family:var(--font-serif);font-size:1.15rem}.directory h2{font-size:clamp(1.15rem,2.4vw,1.65rem)}.directory .char-card:focus-visible,.profile a:focus-visible,.profile button:focus-visible{outline:2px solid var(--accent-gold);outline-offset:4px}.directory .char-card:hover{border-top-color:var(--accent-gold)}.profile .char-card{gap:clamp(24px,5vw,64px)}.profile .char-slider{min-width:0;width:100%}.profile .char-body h1{line-height:1.35}.profile .char-body h1 small{display:block;margin-top:8px;font-size:.55em}.profile .char-summary{line-height:1.9}.profile .char-meta-top{flex-wrap:wrap}.profile .slide-item img{object-fit:contain}.profile .spoiler-box{margin-top:24px}@media(max-width:768px){.directory .char-card{grid-template-columns:90px minmax(0,1fr) auto;gap:12px}.directory .char-card h2{overflow-wrap:anywhere}.profile .char-card{grid-template-columns:minmax(0,1fr)}.profile .char-slider{max-width:420px}.directory .filter-group button{min-height:44px}}@media(prefers-reduced-motion:reduce){.directory .char-card,.profile .slider-track{transition:none!important}}
+
+/* ===== 哥德式典藏主題：保留原有版型、內容與操作 ===== */
+:root {
+  --bg-primary: #111011;
+  --bg-surface: #1c1717;
+  --bg-elevated: #2a2020;
+  --accent-blood: #74323a;
+  --accent-blood-hover: #983e46;
+  --accent-gold: #d9ba80;
+  --text-primary: #f1e6d4;
+  --text-secondary: #c4b8a6;
+  --text-muted: #ab9c88;
+  --border-subtle: #4d4032;
+  --border-interactive: #92754e;
+  --frame-metal: #8d7148;
+  --frame-shadow: #51412e;
+  --frame-glint: #d9ba80;
+  --frame-ground: #171314;
+  --font-display: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  /* 原創銅金護角，以細直線與斜角構成，無需外部素材。 */
+  --corner-trim:
+    linear-gradient(var(--frame-glint),var(--frame-glint)) left top / 15px 1px no-repeat,
+    linear-gradient(var(--frame-glint),var(--frame-glint)) left top / 1px 15px no-repeat,
+    linear-gradient(var(--frame-glint),var(--frame-glint)) right top / 15px 1px no-repeat,
+    linear-gradient(var(--frame-glint),var(--frame-glint)) right top / 1px 15px no-repeat,
+    linear-gradient(var(--frame-glint),var(--frame-glint)) left bottom / 15px 1px no-repeat,
+    linear-gradient(var(--frame-glint),var(--frame-glint)) left bottom / 1px 15px no-repeat,
+    linear-gradient(var(--frame-glint),var(--frame-glint)) right bottom / 15px 1px no-repeat,
+    linear-gradient(var(--frame-glint),var(--frame-glint)) right bottom / 1px 15px no-repeat,
+    linear-gradient(135deg,transparent 43%,var(--frame-metal) 45% 55%,transparent 57%) left top / 9px 9px no-repeat,
+    linear-gradient(225deg,transparent 43%,var(--frame-metal) 45% 55%,transparent 57%) right top / 9px 9px no-repeat,
+    linear-gradient(45deg,transparent 43%,var(--frame-metal) 45% 55%,transparent 57%) left bottom / 9px 9px no-repeat,
+    linear-gradient(315deg,transparent 43%,var(--frame-metal) 45% 55%,transparent 57%) right bottom / 9px 9px no-repeat;
+}
+
+/* 暖黑底、羊皮紙色文字；長篇正文仍使用易讀的黑體。 */
+body {
+  background: radial-gradient(ellipse 900px 520px at 50% 0,#2b1d1d 0%,var(--bg-primary) 85%) no-repeat;
+}
+h1,h2,h3,.brand-text strong,.section-tag,.site-nav a,
+.btn,.filter-btn,.btn-spoiler,.spoiler-toggle,.year-badge,.node-year,
+.kinship,.node-game,.lineage-tag,.gallery select,.draw-copy small,
+.profile .char-body h1 small,.directory small,.release-history .release-entry time,.nextlink {
+  font-family: var(--font-display);
+}
+h1,h2,h3 {color:var(--text-primary);letter-spacing:.035em}
+.section-tag,.year-badge,.node-year,.release-history .release-entry time {
+  color:var(--accent-gold);letter-spacing:.045em;
+}
+.story h2 {color:var(--accent-gold);border-bottom:1px solid var(--frame-shadow);padding-bottom:9px}
+.page-header {border-bottom-color:var(--frame-metal)}
+.site-header {background:#171314;border-bottom:1px solid var(--frame-metal);box-shadow:0 1px 0 #2c2119}
+.brand-crest {border-color:var(--frame-metal);box-shadow:inset 0 0 0 3px var(--bg-primary),inset 0 0 0 4px var(--frame-shadow);background:#211919}
+.site-nav a {letter-spacing:.025em}
+.site-nav a.active::after {height:1px;background:var(--accent-gold)}
+.site-nav a.active::before {
+  content:"";position:absolute;bottom:-4px;left:calc(50% - 2px);
+  width:5px;height:5px;transform:rotate(45deg);background:var(--accent-gold);
+}
+.site-footer,.footer-link {border-color:var(--frame-metal)}
+
+/* 雙層古銅金框與兩端稜形，窄控制元件採簡化護角。 */
+.btn,.filter-btn,.spoiler-toggle,.nav-toggle,.slider-btn,.dial-controls button {
+  --control-ground:#1e1918;
+  color:var(--accent-gold);
+  border:1px solid var(--frame-metal);
+  border-radius:5px 0 5px 0;
+  background:var(--control-ground);
+  box-shadow:inset 0 0 0 2px #151111,inset 0 0 0 3px #51412e;
+  font-weight:700;
+  transition:color 160ms var(--ease),background-color 160ms var(--ease),border-color 160ms var(--ease),box-shadow 160ms var(--ease);
+}
+.btn,.filter-btn,.spoiler-toggle {position:relative}
+.btn {padding-inline:1.9rem;letter-spacing:.06em}
+.btn::before,.btn::after {
+  content:"";position:absolute;top:calc(50% - 4px);width:8px;height:8px;
+  transform:rotate(45deg);border:1px solid var(--frame-glint);background:var(--control-ground);pointer-events:none;
+}
+.btn::before {left:8px}
+.btn::after {right:8px}
+.btn-primary,.btn-spoiler[aria-pressed="true"],.spoiler-toggle {
+  --control-ground:#51252d;border-color:#b58c55;color:var(--text-primary);
+}
+.btn-outline,.filter-btn {color:var(--text-secondary)}
+.btn:hover,.filter-btn:hover,.spoiler-toggle:hover,.nav-toggle:hover,.slider-btn:hover,.dial-controls button:hover {
+  --control-ground:#432b28;background:var(--control-ground);color:#fff0d6;border-color:var(--frame-glint);
+}
+.btn:active,.filter-btn:active,.spoiler-toggle:active,.slider-btn:active,.dial-controls button:active {
+  --control-ground:#61343a;background:var(--control-ground);
+}
+.filter-btn.active,.filter-btn[aria-pressed="true"],.spoiler-toggle[aria-expanded="true"] {
+  --control-ground:#473028;background:var(--control-ground);border-color:var(--frame-glint);
+  box-shadow:inset 0 0 0 2px #171313,inset 0 -4px 0 var(--frame-metal);color:#ffe8b7;
+}
+.filter-btn {padding-inline:16px}
+.spoiler-toggle {min-height:44px}
+.nav-toggle {width:44px;height:44px}
+.slider-btn {width:44px;height:44px;font-family:Georgia,serif;font-weight:400}
+.dial-controls button {font-family:Georgia,serif;font-weight:400;min-width:44px;min-height:44px}
+.gallery select {
+  color-scheme:dark;min-height:44px;border:1px solid var(--frame-metal);border-radius:5px 0 5px 0;
+  background:var(--bg-surface);color:var(--text-primary);
+}
+a:focus-visible,button:focus-visible,select:focus-visible,.orbit:focus-visible {outline:2px solid #f3d7a0;outline-offset:4px}
+.profile .slider-btn:focus-visible {outline-offset:-4px}
+
+/* 肖像與立繪：雙層細金屬框及護角，不改變首頁拱形。 */
+.cover figure {border-color:var(--frame-glint);outline-color:var(--frame-metal);background:var(--frame-ground);box-shadow:0 0 0 3px #221915}
+.cover figure::after {
+  content:"";position:absolute;inset:5px;border:1px solid var(--frame-metal);
+  border-radius:inherit;pointer-events:none;z-index:3;
+}
+.directory .portrait,.char-slider {
+  position:relative;border:1px solid var(--frame-metal);border-radius:5px 0 5px 0;background:var(--frame-ground);
+}
+.directory .portrait::after,.char-slider::after {
+  content:"";position:absolute;inset:4px;border:1px solid var(--frame-shadow);
+  background:var(--corner-trim);pointer-events:none;z-index:3;
+}
+.directory .portrait img {padding:6px}
+.profile .slide-item img {padding:8px}
+.crest-fallback {background:var(--frame-ground)}
+/* 透明立繪不疊上載入失敗時的備用文字。 */
+.slide-item:has(img:not([hidden]):not([style*="display: none"]):not([style*="display:none"])) .crest-fallback {visibility:hidden}
+.directory .char-card:hover .portrait,.directory .char-card:focus-visible .portrait {border-color:var(--frame-glint)}
+.slider-dots {bottom:14px;gap:10px}
+.slider-dot {width:7px;height:7px;border-radius:0;transform:rotate(45deg);border:1px solid var(--frame-metal);background:#2c2321}
+.slider-dot.active {border-color:var(--frame-glint);background:var(--frame-glint)}
+
+/* 族譜保留整張卡片跳轉、關係標籤與虛實線。 */
+.family-tree a.chronicle-node {
+  border:1px solid var(--frame-metal);border-radius:5px 0 5px 0;background:var(--bg-surface);
+  box-shadow:inset 0 0 0 3px var(--bg-primary),inset 0 0 0 4px var(--frame-shadow);
+}
+.family-tree a.chronicle-node:hover,.family-tree a.chronicle-node:focus-visible {background:var(--bg-elevated);border-color:var(--frame-glint)}
+.family-tree a.chronicle-node:hover h2,.family-tree a.chronicle-node:focus-visible h2 {color:var(--accent-gold)}
+.family-tree .chronicle-branch a.chronicle-node {border-color:#a65a5b}
+.family-tree .chronicle-branch a.chronicle-node:hover,.family-tree .chronicle-branch a.chronicle-node:focus-visible {border-color:#e29396}
+.family-tree .kinship span {background:var(--bg-primary);color:var(--accent-gold);border-block:1px solid var(--frame-shadow)}
+.family-tree .chronicle-arrow {color:var(--accent-gold)}
+.line-dashed {border-color:#b76a70}
+.node-game {background:#2d231e;color:var(--text-secondary);border:1px solid var(--frame-shadow)}
+.directory .char-card {border-top-color:var(--frame-shadow)}
+.lineage-tag {border-color:var(--frame-metal)}
+.lineage-tag.collateral {color:#ef9da0;border-color:#a65a5b}
+.spoiler-box {border-color:#99545b;background:#2a191d}
+.spoiler-header {color:#efb3b4}
+
+/* 聖鞭與遊戲封面的雙層框不改動拖曳、圖片比例及變形。 */
+.family-tree .chronicle-node img,.gallery .orbit-track img,
+.release-history .release-entry img,.draw-stage img {
+  border:1px solid var(--frame-metal);outline:1px solid var(--frame-shadow);outline-offset:-4px;
+  border-radius:5px 0 5px 0;background:var(--frame-ground);padding:6px;
+}
+.gallery .orbit-track img {padding:12px}
+.gallery .orbit-track img[aria-hidden="false"] {border-color:var(--frame-glint);outline-color:var(--frame-metal)}
+.gallery {border-bottom-color:var(--frame-metal)}
+.draw,.manuscript-card {
+  border:1px solid var(--frame-metal);border-radius:5px 0 5px 0;
+  box-shadow:inset 0 0 0 3px var(--bg-primary),inset 0 0 0 4px var(--frame-shadow);background-color:var(--bg-surface);
+}
+.manuscript-card .badge {color:var(--accent-gold)}
+.release-history .release-entry {border-top-color:var(--frame-metal)}
+.release-history .release-entry a {color:var(--accent-gold)}
+.nextlink {border-top-color:var(--frame-metal)}
+
+@media(max-width:768px) {
+  .site-nav {background:#171314;border-bottom-color:var(--frame-metal)}
+  .actions .btn {padding-inline:1.55rem}
+  .actions .btn::before {left:6px}
+  .actions .btn::after {right:6px}
+  .family-tree a.chronicle-node {min-width:0}
+}
+@media(prefers-reduced-motion:reduce) {
+  .btn,.filter-btn,.spoiler-toggle,.nav-toggle,.slider-btn,.dial-controls button {transition:none}
+}
+
+/* 透明縮圖同樣不顯示備用首字；圖片錯誤時原本的備用文字仍會出現。 */
+.directory .portrait:has(img:not([hidden])) > span,
+.cover figure:has(img:not([hidden])) > span {visibility:hidden}
