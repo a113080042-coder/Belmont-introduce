@@ -1187,3 +1187,94 @@ a:focus-visible,button:focus-visible,select:focus-visible,.orbit:focus-visible {
 /* 透明縮圖同樣不顯示備用首字；圖片錯誤時原本的備用文字仍會出現。 */
 .directory .portrait:has(img:not([hidden])) > span,
 .cover figure:has(img:not([hidden])) > span {visibility:hidden}
+
+/* ===== 主導覽：可拖曳的銅金指示線及跨頁轉場 ===== */
+@media (min-width:769px) {
+  .site-nav.nav-enhanced { position:relative; }
+}
+.site-nav.nav-enhanced a { white-space:nowrap; }
+.site-nav.nav-ready a.active::before,
+.site-nav.nav-ready a.active::after { content:none; }
+.site-nav.nav-ready a.active { touch-action:none; user-select:none; }
+.site-nav.nav-selecting a.active:not(.nav-preview) { color:var(--text-secondary); }
+.site-nav.nav-ready a.nav-preview { color:var(--accent-gold); }
+
+.site-nav .nav-indicator {
+  display:none;
+  position:absolute;
+  z-index:2;
+  top:0;
+  left:0;
+  width:var(--nav-width,0px);
+  height:28px;
+  transform:translate3d(var(--nav-x,0px),var(--nav-y,0px),0);
+  transition:transform 270ms var(--ease),width 270ms var(--ease);
+  touch-action:none;
+  user-select:none;
+  cursor:grab;
+}
+.site-nav.nav-ready .nav-indicator { display:block; }
+.site-nav .nav-indicator::before,
+.site-nav .nav-indicator::after {
+  content:"";
+  position:absolute;
+  background:var(--accent-gold);
+  pointer-events:none;
+}
+.site-nav .nav-indicator::before {
+  top:14px;
+  left:0;
+  right:0;
+  height:1px;
+}
+.site-nav .nav-indicator::after {
+  top:11px;
+  left:calc(50% - 3px);
+  width:6px;
+  height:6px;
+  transform:rotate(45deg);
+}
+.site-nav .nav-indicator:hover::before,
+.site-nav.nav-dragging .nav-indicator::before { height:2px; }
+.site-nav.nav-dragging .nav-indicator { transition:none; cursor:grabbing; }
+.site-nav.nav-instant .nav-indicator { transition:none; }
+
+body.nav-page-leaving main,
+body.nav-page-leaving .site-footer {
+  animation:archive-page-out 270ms var(--ease) both;
+  pointer-events:none;
+}
+body.nav-page-entering main,
+body.nav-page-entering .site-footer {
+  animation:archive-page-in 360ms var(--ease) both;
+}
+@keyframes archive-page-out {
+  from { opacity:1; transform:translateX(0); }
+  to { opacity:0; transform:translateX(var(--nav-exit-x,-18px)); }
+}
+@keyframes archive-page-in {
+  from { opacity:0; transform:translateX(var(--nav-enter-x,18px)); }
+  to { opacity:1; transform:translateX(0); }
+}
+/* 手機保留漢堡選單，開啟後使用兩列導覽，指示線可在兩列間拖曳。 */
+@media (max-width:768px) {
+  .site-nav.nav-enhanced ul {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px 8px;
+    padding-bottom:8px;
+  }
+  .site-nav.nav-enhanced li { min-width:0; text-align:center; }
+  .site-nav.nav-enhanced a {
+    padding:10px 4px;
+    font-size:clamp(12px,3.5vw,15px);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-nav .nav-indicator { transition:none; }
+  body.nav-page-leaving main,body.nav-page-leaving .site-footer,
+  body.nav-page-entering main,body.nav-page-entering .site-footer {
+    animation:none;
+    pointer-events:auto;
+  }
+}

@@ -1,1 +1,79 @@
 .family-tree{max-width:960px}.family-tree .chronicle-node{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;align-items:center;gap:clamp(12px,3vw,32px);text-align:left;text-decoration:none;color:inherit;padding:clamp(12px,3vw,28px);border:0;border-top:1px solid #756344;background:transparent}.chronicle-node img{width:100%;height:clamp(110px,22vw,240px);object-fit:contain}.chronicle-copy .node-year{font-size:clamp(1.25rem,3vw,2.2rem)}.chronicle-arrow{font-size:2rem;color:#b7a175}.chronicle-node:focus-visible{outline:2px solid #b7a175;outline-offset:4px}.kinship{min-height:64px;display:flex;align-items:center;justify-content:center;position:relative;width:100%;font-size:.8rem;color:#c4ae80}.kinship:before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed #b7a175}.kinship.known:before{border-left-style:solid}.kinship span{position:relative;background:#14161d;padding:4px 12px}.chronicle-branch{width:85%;align-self:flex-end;border-left:2px dashed #a05258;padding-left:20px}.chronicle-branch .chronicle-node{border-top-color:#a05258}@media(min-width:769px){.family-tree>.chronicle-node:nth-of-type(even){grid-template-columns:1fr minmax(90px,30%) auto}.family-tree>.chronicle-node:nth-of-type(even) img{grid-column:2;grid-row:1}.family-tree>.chronicle-node:nth-of-type(even) .chronicle-copy{grid-column:1;grid-row:1}}@media(max-width:768px){.family-tree .chronicle-node{grid-template-columns:90px minmax(0,1fr) auto;gap:10px}.kinship{justify-content:flex-start;padding-left:20px}.kinship:before{left:12px}.chronicle-branch{width:auto;margin-left:20px}.chronicle-node h2{font-size:1.1rem}}
+
+/* 族譜文字以完整欄位排列，避免圖例和年份擠壓到相鄰欄。 */
+.page-header:has(.legend-bar) { max-width:960px; }
+.page-header:has(.legend-bar) > .container > p { max-width:680px; margin-inline:auto; }
+.page-header .legend-bar {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px 22px;
+}
+.page-header .legend-item {
+  flex:0 1 auto;
+  max-width:100%;
+  min-width:0;
+  align-items:center;
+}
+.legend-item > span { min-width:0; text-wrap:pretty; }
+.line-unknown {
+  display:inline-block;
+  flex:none;
+  width:28px;
+  height:0;
+  border-top:2px dashed var(--accent-gold);
+}
+.family-tree .chronicle-node {
+  grid-template-columns:minmax(90px,30%) minmax(0,1fr) auto;
+}
+.family-tree > .chronicle-node:nth-of-type(even) {
+  grid-template-columns:minmax(0,1fr) minmax(90px,30%) auto;
+}
+.chronicle-copy { min-width:0; }
+.chronicle-copy .node-year {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:0 .3em;
+  max-width:100%;
+  font-size:clamp(1.15rem,2.65vw,1.9rem);
+  letter-spacing:0;
+  line-height:1.4;
+  white-space:normal;
+}
+.chronicle-copy .date-range,
+.chronicle-copy .date-era { white-space:nowrap; }
+.chronicle-copy .date-range { max-width:100%; }
+.chronicle-copy h2,.chronicle-copy .node-role,.chronicle-copy .node-game {
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.chronicle-copy h2 { text-wrap:balance; }
+.chronicle-copy .node-game { white-space:normal; }
+.family-tree .chronicle-node img { min-width:0; max-width:100%; }
+.family-tree .kinship span { max-width:100%; text-align:center; overflow-wrap:anywhere; }
+@media (max-width:768px) {
+  .page-header .legend-bar { flex-direction:column; align-items:flex-start; width:fit-content; max-width:100%; margin-inline:auto; gap:8px; text-align:left; }
+  .family-tree .chronicle-node,
+  .family-tree > .chronicle-node:nth-of-type(even) {
+    grid-template-columns:clamp(72px,22vw,100px) minmax(0,1fr) auto;
+    gap:10px;
+    padding:12px;
+  }
+  .family-tree .chronicle-node .chronicle-arrow { font-size:1.5rem; }
+  .chronicle-copy .node-year { font-size:clamp(1.05rem,4.4vw,1.45rem); }
+  .family-tree .kinship span { text-align:left; }
+  .chronicle-branch { margin-left:12px; padding:12px 0 12px 10px; width:auto; align-self:stretch; }
+}
+@media (max-width:400px) {
+  .family-tree .chronicle-node,
+  .family-tree > .chronicle-node:nth-of-type(even) {
+    grid-template-columns:minmax(60px,24%) minmax(0,1fr) 10px;
+    gap:8px;
+    padding:10px;
+  }
+  .chronicle-copy .node-year { font-size:1.02rem; }
+  .chronicle-copy .node-role,.chronicle-copy .node-game { font-size:.85rem; }
+}
